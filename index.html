@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Franklyn | Local tech help</title>
+<meta name="description" content="Friendly tech help in Hunstanton and surrounding areas. Passwords, scams, phones, Wi-Fi and more.">
+<meta property="og:title" content="Franklyn | Local tech help">
+<meta property="og:description" content="Friendly tech help in Hunstanton and surrounding areas. Passwords, scams, phones, Wi-Fi and more.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='black'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='serif'%3EF%3C/text%3E%3C/svg%3E">
+<meta name="claude:search" content="A one-page website for Franklyn’s local tech help service. Visitors see how it works, the hourly price, common problems, an introduction and how to get in touch.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Jacquard+24&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Themes: follow the device unless the visitor picks one */
+:root{color-scheme:light;--bg:#fff;--ink:#000;--card:#f3f3f3;--dialog:#fff;--muted:#555;--line:#ccc;--field:#888;--hover:#222;--glow:0,0,0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#000;--ink:#fff;--card:#111;--dialog:#0d0d0d;--muted:#a3a3a3;--line:#333;--field:#555;--hover:#e8e8e8;--glow:255,255,255}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#000;--ink:#fff;--card:#111;--dialog:#0d0d0d;--muted:#a3a3a3;--line:#333;--field:#555;--hover:#e8e8e8;--glow:255,255,255}
+.theme{position:absolute;top:calc(env(safe-area-inset-top,0px) + .75rem);right:1rem;display:flex;gap:2px;padding:3px;background:var(--card);border:1px solid var(--line);border-radius:999px}
+.theme button{display:grid;place-items:center;width:2.25rem;height:2.25rem;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;transition:background-color .2s,color .2s}
+.theme button:hover{color:var(--ink)}
+.theme button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.theme button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.theme svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header.wrap{padding-top:4rem}
+
+/* Base */
+:root{box-sizing:border-box;background:var(--bg);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:700;margin:0}
+h1{font-size:clamp(2.75rem,5.2vw,4.1rem);line-height:1.28;margin-bottom:.75rem}
+h2{font-size:1.85rem;margin-bottom:1.75rem}
+h3{font-size:1.15rem;line-height:1.35;margin-bottom:.5rem}
+a{color:var(--ink)}
+.wrap{max-width:80.75rem;margin:auto;padding:2rem 1.5rem}
+section.wrap{margin-top:5rem}
+.muted,ol,.price p,.cards p,.about{color:var(--muted)}
+
+/* Header */
+.hero{display:grid;grid-template-columns:30rem minmax(0,38.5rem);justify-content:space-between;align-items:center;gap:3rem}
+.place{display:inline-flex;align-items:center;gap:.5rem;margin:0 0 1.25rem;padding:.45rem .9rem .45rem .7rem;background:var(--card);border-radius:999px;font-size:.9375rem}
+.place svg{width:1.1rem;height:1.1rem;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+.lead{font-size:1.0625rem}
+ol{padding-left:1.4rem;margin:2rem 0}
+ol b,.price b,.about b{color:var(--ink)}
+.price{background:var(--card);border-radius:1rem;padding:1.1rem}
+.price strong{font:700 1.6rem Lora,serif}
+.price span{font:600 1.25rem Lora,serif;color:var(--muted)}
+.price p{margin:.25rem 0 0;font-size:.9375rem}
+.photo{display:block;width:100%;aspect-ratio:613/770;object-fit:cover;border-radius:1rem}
+
+/* Buttons */
+.btn,.send{display:inline-block;background:var(--ink);color:var(--bg);border-radius:999px;font-weight:600}
+.btn{margin-top:2rem;padding:.65rem 1.3rem;text-decoration:none;animation:glow 4s ease-in-out infinite;transition:background-color .2s}
+.btn::after{content:"→";display:inline-block;width:0;opacity:0;overflow:hidden;vertical-align:bottom;transition:width .2s,opacity .2s,margin .2s}
+.btn:hover,.btn:focus-visible{animation:none;background:var(--hover);box-shadow:0 0 28px 6px rgba(var(--glow),.45)}
+.btn:hover::after,.btn:focus-visible::after{width:1.1em;opacity:1;margin-left:.4rem}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.send{border:0;padding:.75rem 1.4rem;font:600 1rem Inter,sans-serif;cursor:pointer}
+.send:disabled{opacity:.5;cursor:wait}
+@keyframes glow{0%,100%{box-shadow:0 0 8px rgba(var(--glow),.15)}50%{box-shadow:0 0 24px 4px rgba(var(--glow),.4)}}
+
+/* Cards and about */
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:.625rem}
+.cards li{background:var(--card);border-radius:1rem;padding:1.5rem 1rem 1rem;min-height:11.75rem;display:flex;flex-direction:column;justify-content:flex-start}
+.cards p{margin:0;font-size:.9375rem}
+.ico{font:5rem/1 "Jacquard 24",serif;margin-bottom:.75rem}
+.about{max-width:34rem}
+.about-row{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:.625rem}
+@media (max-width:64rem){.about-row{grid-template-columns:1fr;gap:2rem}}
+.about-row>div:first-child{flex:1 1 20rem;max-width:34rem}
+.me{flex:0 1 21rem;width:100%;max-width:21rem;aspect-ratio:1;object-fit:cover;border-radius:1rem;background:var(--card);display:grid;place-items:center;color:var(--muted)}
+
+/* Pop-up form */
+dialog{width:min(30rem,calc(100% - 2rem));max-height:calc(100% - 2rem);background:var(--dialog);color:var(--ink);border:1px solid var(--line);border-radius:1rem;padding:1.5rem}
+dialog::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(4px)}
+dialog h2{margin:0}
+.x{float:right;background:none;border:0;color:var(--ink);font-size:2rem;line-height:1;cursor:pointer}
+form{max-width:30rem}
+label{display:block;font-weight:600;margin:1rem 0 .4rem}
+input,textarea{width:100%;background:var(--card);color:var(--ink);border:1px solid var(--field);border-radius:.5rem;padding:.8rem;font:1rem Inter,sans-serif}
+input:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:2px}
+form .muted{font-size:.9375rem}
+
+/* Footer */
+#contact{text-align:center;margin-top:5rem;padding-top:2rem;padding-bottom:9rem}
+#contact h2{font-size:clamp(3.25rem,11vw,8.5rem);line-height:1.05;margin-bottom:2.5rem}
+#contact .btn{margin-top:0}
+
+.sketch{display:block;width:100%;max-width:36rem;height:auto;margin:0 auto 4rem;fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.sketch rect{fill:var(--bg)}
+
+/* Smaller screens */
+@media (max-width:64rem){
+.hero{grid-template-columns:1fr}
+.cards{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:34rem){
+section.wrap{margin-top:1rem}
+#contact{margin-top:1rem;padding-bottom:5rem}
+.cards{grid-template-columns:1fr}
+.cards li{display:grid;grid-template-columns:2.5rem 1fr;column-gap:.75rem;align-items:center;min-height:0;padding:1rem}
+.cards .ico{font-size:2.25rem;margin:0;text-align:center}
+.cards h3{margin:0}
+.cards p{grid-column:2;margin-top:.25rem}
+dialog{padding:1.1rem}
+dialog label{margin:.6rem 0 .25rem}
+dialog input,dialog textarea{padding:.6rem}
+dialog textarea{height:5rem}
+dialog form p{margin:.6rem 0}
+}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.btn,.btn::after{animation:none;transition:none}
+}
+/* About panel: text and photo share one full-width card */
+section.wrap.about-row{display:grid;grid-template-columns:1fr 26rem;align-items:center;gap:0;background:var(--card);border-radius:1rem;overflow:hidden;padding:0;width:calc(100% - 3rem);max-width:77.75rem;margin:7rem auto 2rem}
+.about-row>div{padding:2.5rem 3rem}
+.about-row>div:first-child{max-width:none}
+.about-row>div .about{max-width:44rem;font-size:1.125rem}
+.about-row .me{width:100%;max-width:none;height:100%;border-radius:0}
+@media (max-width:64rem){section.wrap.about-row{grid-template-columns:1fr}.about-row .me{height:auto;max-height:28rem}}
+@media (max-width:34rem){section.wrap.about-row{margin-top:3rem}.about-row>div{padding:1.5rem}}
+</style>
+</head>
+<body>
+<div class="theme" id="theme" role="group" aria-label="Colour theme"><button type="button" data-theme-set="" aria-label="Match device" title="Match device" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button><button type="button" data-theme-set="light" aria-label="Light" title="Light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.500 17.5L5 19"/></svg></button><button type="button" data-theme-set="dark" aria-label="Dark" title="Dark" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 019.500 4 8.5 8.5 0 1020 14.5z"/></svg></button></div>
+<main>
+<header class="wrap hero">
+<div>
+<p class="place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Hunstanton and surrounding areas</p>
+<h1>Tech problem?<br>Let’s fix it.</h1>
+<p class="lead muted">I’ve spent over a decade in tech. Now I help local people. Whether it’s a forgotten password, a stubborn printer, or just getting to grips with your phone, I’ll sort it out and explain it in plain English.</p>
+<ol>
+<li><b>Message</b> - Free, no-obligation chat about what’s wrong.</li>
+<li><b>Book a time</b> - Home visit or remote, whichever suits you.</li>
+<li><b>Solved</b> - I fix it and show you what I did.</li>
+</ol>
+<div class="price"><strong>£40</strong><span>/hour</span><p>1 hour covers most problems. If it’ll take longer, we agree a price first. <b>No fix, no fee.</b></p></div>
+<a class="btn" href="#contact" data-open>Message me</a>
+</div>
+<img class="photo" src="images/kitchen-table.jpg" alt="Franklyn helping an older man with a laptop at a kitchen table">
+</header>
+<section class="wrap">
+<h2>Common problems</h2>
+<ul class="cards">
+<li><span class="ico" aria-hidden="true">?</span><h3>Forgotten passwords</h3><p>Get back into your accounts and set up a safer way to keep track.</p></li>
+<li><span class="ico" aria-hidden="true">!</span><h3>Scams and safety</h3><p>Check suspicious texts, emails or pop-ups before you click or pay.</p></li>
+<li><span class="ico" aria-hidden="true">#</span><h3>Phones and tablets</h3><p>Set up new devices, learn the basics and get comfortable with everyday apps.</p></li>
+<li><span class="ico" aria-hidden="true">@</span><h3>Keeping in touch</h3><p>Get set up on WhatsApp, Facebook, email and video calls, and back up your photos.</p></li>
+<li><span class="ico" aria-hidden="true">~</span><h3>Wi-Fi, printers and TV</h3><p>Fix dead spots, connect devices and get everything working.</p></li>
+<li><span class="ico" aria-hidden="true">%</span><h3>Slow computers</h3><p>Clean up clutter, remove junk and get things running smoothly again.</p></li>
+<li><span class="ico" aria-hidden="true">&lt;/&gt;</span><h3>Simple websites</h3><p>A clean, modern site for your local business or hobby, with no tech headaches. Quoted separately.</p></li>
+<li><span class="ico" aria-hidden="true">*</span><h3>1-1 AI lessons</h3><p>Curious about AI? I’ll show you how it actually works and how it can save you time, at your own pace.</p></li>
+</ul>
+</section>
+<section class="wrap about-row">
+<div>
+<h2>About me</h2>
+<p class="about">Hi, I’m <b>Franklyn</b>. I’ve spent over a decade in tech companies, building financial products for everyday people and helping protect customers and their money. That included work at a financial company with 80 million accounts.</p>
+<p class="about">Now I bring that problem-solving to people in and around Hunstanton. I’ll go at your pace, and no question is too basic.</p>
+<p class="about"><a href="https://www.linkedin.com/in/franklyn402/" target="_blank" rel="noopener">Check me out on LinkedIn</a></p>
+</div>
+<img class="me" src="images/franklyn.jpg" alt="Portrait of Franklyn">
+</section>
+</main>
+<footer class="wrap" id="contact">
+<svg class="sketch" viewBox="-30 -5 675 270" role="img" aria-label="Sketch of jumbled blocks being sorted into a neat square">
+<filter id="hand" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence baseFrequency=".02" numOctaves="1" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+<g filter="url(#hand)"><rect x="-75" y="-45" width="150" height="90" rx="4" transform="translate(122 128) rotate(-8)"/><rect x="-41" y="-45" width="82" height="90" rx="4" transform="translate(212 66) rotate(22)"/><rect x="-35" y="-51" width="70" height="102" rx="4" transform="translate(38 78) rotate(-28)"/><rect x="-81" y="-23" width="162" height="46" rx="4" transform="translate(128 220) rotate(9)"/><rect x="-25" y="-24" width="50" height="48" rx="4" transform="translate(36 182) rotate(-15)"/><rect x="-25" y="-24" width="50" height="48" rx="4" transform="translate(115 34) rotate(14)"/><rect x="-23" y="-24" width="46" height="48" rx="4" transform="translate(222 176) rotate(-30)"/><rect x="390" y="30" width="150" height="90" rx="4"/><rect x="548" y="30" width="82" height="90" rx="4"/><rect x="390" y="128" width="70" height="102" rx="4"/><rect x="468" y="128" width="162" height="46" rx="4"/><rect x="468" y="182" width="50" height="48" rx="4"/><rect x="526" y="182" width="50" height="48" rx="4"/><rect x="584" y="182" width="46" height="48" rx="4"/><path d="M282 132q35-4 76-1M340 114l20 17-21 16"/></g>
+</svg>
+<h2>Need a hand?</h2>
+<a class="btn" href="#contact" data-open>Message me</a>
+</footer>
+<dialog id="modal" aria-labelledby="mt">
+<button type="button" class="x" id="close" aria-label="Close">×</button>
+<h2 id="mt">Message me</h2>
+<p class="muted">Please don’t include passwords or bank details.</p>
+<form id="form">
+<label for="name">Name</label>
+<input id="name" autocomplete="name" required>
+<label for="how">Phone or email</label>
+<input id="how" required>
+<label for="issue">What’s the problem?</label>
+<textarea id="issue" rows="4" required></textarea>
+<button class="send" id="send">Send</button>
+<p id="note" role="status"></p>
+<p class="muted">I, Franklyn, use your details only to reply and help you. They’re stored in Google Forms, never sold or used for marketing, and deleted within 12 months of our last contact unless tax or legal records require them. Message me to see, correct or delete them. You can complain to the ICO (ico.org.uk).</p>
+</form>
+</dialog>
+<script>
+(function(){
+var VIEW='https://docs.google.com/forms/d/e/1FAIpQLSeHdyBg-paDOIcFuAJotJqB7Bc_q2Bh3XGAdcC4pIkBqAMKpg/viewform';
+var IDS={name:'entry.870711935',how:'entry.612097993',issue:'entry.499715763'};
+var d=document.getElementById('modal'),f=document.getElementById('form'),n=document.getElementById('note');
+document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(x){x.preventDefault();n.textContent='';d.showModal()})});
+document.getElementById('close').addEventListener('click',function(){d.close()});
+function fallback(){n.innerHTML='This couldn’t send from here. <a href="'+VIEW+'" target="_blank" rel="noopener">Use the Google form instead</a>.'}
+f.addEventListener('submit',function(x){
+x.preventDefault();
+var btn=document.getElementById('send');
+if(btn.disabled)return;
+btn.disabled=true;
+var body=new URLSearchParams();
+for(var k in IDS)body.append(IDS[k],document.getElementById(k).value.trim());
+n.textContent='Sending…';
+fetch(VIEW.replace('viewform','formResponse'),{method:'POST',mode:'no-cors',body:body}).then(function(){f.reset();n.textContent='Thanks, your message is on its way.'}).catch(fallback).finally(function(){btn.disabled=false});
+});
+})();
+</script>
+<script>
+(function(){
+var box=document.getElementById('theme'),root=document.documentElement;
+function set(t){
+if(t)root.setAttribute('data-theme',t);else root.removeAttribute('data-theme');
+box.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-theme-set')===t))});
+}
+try{var saved=localStorage.getItem('theme');if(saved)set(saved)}catch(e){}
+box.addEventListener('click',function(x){
+var b=x.target.closest('button');if(!b)return;
+var t=b.getAttribute('data-theme-set');set(t);
+try{localStorage.setItem('theme',t)}catch(e){}
+});
+})();
+</script>
+</body>
+</html>
