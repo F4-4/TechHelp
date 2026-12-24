@@ -142,6 +142,32 @@ section.wrap.about-row{grid-template-columns:1fr 18rem}
 section.wrap.about-row{grid-template-columns:1fr}
 .about-row .me{aspect-ratio:4/3;height:auto;max-height:none;object-position:50% 20%}
 }
+/* Message pop-up spacing */
+dialog[open]{padding:2rem;overflow-y:auto}
+dialog h2{margin:0 0 .5rem;line-height:1.2}
+dialog .x{margin:-.5rem -.5rem 0 0;width:2.75rem;height:2.75rem}
+dialog>.muted,dialog form>.muted{margin:0 0 1.5rem}
+dialog form{max-width:none;display:flex;flex-direction:column}
+dialog label{margin:0 0 .4rem}
+dialog input,dialog textarea{display:block;margin:0 0 1.25rem;padding:.75rem .9rem}
+dialog textarea{resize:vertical;min-height:6rem}
+dialog .send{width:100%;margin-top:.25rem;padding:.9rem}
+dialog #note{margin:1rem 0 0}
+dialog #note:empty{display:none}
+@media (max-width:34rem){
+dialog[open]{padding:1.25rem}
+dialog input,dialog textarea{margin-bottom:1rem}
+dialog form>.muted{margin-bottom:1rem}
+}
+.plink{display:block;margin:4rem auto 0;background:none;border:0;color:var(--muted);font:.9375rem Inter,sans-serif;text-decoration:underline;cursor:pointer;padding:.5rem}
+#contact{padding-bottom:3rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.actions .btn{margin-top:0}
+#contact .actions{justify-content:center;margin-top:0}
+.wa{display:inline-block;padding:.65rem 1.3rem;text-decoration:none;font-weight:600;color:var(--ink);border:1px solid var(--field);border-radius:999px}
+.wa:hover{background:var(--card)}
+.wa{display:inline-flex;align-items:center;gap:.5rem}
+.wa svg{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -158,7 +184,7 @@ section.wrap.about-row{grid-template-columns:1fr}
 <li><b>Solved</b> - I fix it and show you what I did.</li>
 </ol>
 <div class="price"><strong>£40</strong><span>/hour</span><p>1 hour covers most problems. If it’ll take longer, we agree a price first. <b>No fix, no fee.</b></p></div>
-<a class="btn" href="#contact" data-open>Message me</a>
+<div class="actions"><a class="btn" href="#contact" data-open>Message me</a><a class="wa" href="https://wa.me/franklyn405" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.500 8.500 0 01-12.4 7.6L3 21l1.900-5.200A8.500 8.500 0 1121 11.5z"/></svg>WhatsApp</a></div>
 </div>
 <img class="photo" src="images/kitchen-table.jpg" alt="Franklyn helping an older man with a laptop at a kitchen table">
 </header>
@@ -178,9 +204,8 @@ section.wrap.about-row{grid-template-columns:1fr}
 <section class="wrap about-row">
 <div>
 <h2>About me</h2>
-<p class="about">Hi, I’m <b>Franklyn</b>. I’ve spent over a decade in tech companies, building financial products for everyday people and helping protect customers and their money. That included work at a financial company with 80 million accounts.</p>
-<p class="about">Now I bring that problem-solving to people in and around Hunstanton. I’ll go at your pace, and no question is too basic.</p>
-<p class="about"><a href="https://www.linkedin.com/in/franklyn402/" target="_blank" rel="noopener">Check me out on LinkedIn</a></p>
+<p class="about">Hi, I’m <b>Franklyn</b>. Having spent over a decade in tech building financial products, I’ve brought that problem-solving experience back home to Norfolk.</p>
+<p class="about">I spent my childhood holidays in this area, and made the permanent move to Holme-next-the-Sea in early 2023. When I’m not fixing tech, you’ll likely spot me at parkrun or joining local swimming groups. I love being part of this community, and I bring that same local care to helping you with your devices—always going at your pace, with no question too basic.</p>
 </div>
 <img class="me" src="images/franklyn.jpg" alt="Portrait of Franklyn">
 </section>
@@ -191,12 +216,21 @@ section.wrap.about-row{grid-template-columns:1fr}
 <g filter="url(#hand)"><rect x="-75" y="-45" width="150" height="90" rx="4" transform="translate(122 128) rotate(-8)"/><rect x="-41" y="-45" width="82" height="90" rx="4" transform="translate(212 66) rotate(22)"/><rect x="-35" y="-51" width="70" height="102" rx="4" transform="translate(38 78) rotate(-28)"/><rect x="-81" y="-23" width="162" height="46" rx="4" transform="translate(128 220) rotate(9)"/><rect x="-25" y="-24" width="50" height="48" rx="4" transform="translate(36 182) rotate(-15)"/><rect x="-25" y="-24" width="50" height="48" rx="4" transform="translate(115 34) rotate(14)"/><rect x="-23" y="-24" width="46" height="48" rx="4" transform="translate(222 176) rotate(-30)"/><rect x="390" y="30" width="150" height="90" rx="4"/><rect x="548" y="30" width="82" height="90" rx="4"/><rect x="390" y="128" width="70" height="102" rx="4"/><rect x="468" y="128" width="162" height="46" rx="4"/><rect x="468" y="182" width="50" height="48" rx="4"/><rect x="526" y="182" width="50" height="48" rx="4"/><rect x="584" y="182" width="46" height="48" rx="4"/><path d="M282 132q35-4 76-1M340 114l20 17-21 16"/></g>
 </svg>
 <h2>Need a hand?</h2>
-<a class="btn" href="#contact" data-open>Message me</a>
+<div class="actions"><a class="btn" href="#contact" data-open>Message me</a><a class="wa" href="https://wa.me/franklyn405" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.500 8.500 0 01-12.4 7.6L3 21l1.900-5.200A8.500 8.500 0 1121 11.5z"/></svg>WhatsApp</a></div>
+<button type="button" class="plink" onclick="document.getElementById('privacy').showModal()">Privacy</button>
 </footer>
+<dialog id="privacy" aria-labelledby="pt">
+<button type="button" class="x" aria-label="Close" onclick="this.parentNode.close()">×</button>
+<h2 id="pt">Privacy</h2>
+<p>I’m Franklyn. I use your name, contact details and problem description only to reply and help you, because you’ve asked me to.</p>
+<p>Form messages are stored using Google Forms. If you use WhatsApp instead, your messages are also handled by WhatsApp. I don’t sell them or use them for marketing.</p>
+<p>I delete them within 12 months of our last contact, unless tax or legal records require them.</p>
+<p>Send me a message to see, correct or delete your details. You can also complain to the Information Commissioner’s Office (ico.org.uk).</p>
+</dialog>
 <dialog id="modal" aria-labelledby="mt">
 <button type="button" class="x" id="close" aria-label="Close">×</button>
 <h2 id="mt">Message me</h2>
-<p class="muted">Please don’t include passwords or bank details.</p>
+<p class="muted">I’ll reply within one working day and only use your details to help you. Please don’t include passwords or bank details.</p>
 <form id="form">
 <label for="name">Name</label>
 <input id="name" autocomplete="name" required>
@@ -206,7 +240,6 @@ section.wrap.about-row{grid-template-columns:1fr}
 <textarea id="issue" rows="4" required></textarea>
 <button class="send" id="send">Send</button>
 <p id="note" role="status"></p>
-<p class="muted">I, Franklyn, use your details only to reply and help you. They’re stored in Google Forms, never sold or used for marketing, and deleted within 12 months of our last contact unless tax or legal records require them. Message me to see, correct or delete them. You can complain to the ICO (ico.org.uk).</p>
 </form>
 </dialog>
 <script>
