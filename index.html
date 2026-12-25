@@ -168,6 +168,19 @@ dialog form>.muted{margin-bottom:1rem}
 .wa:hover{background:var(--card)}
 .wa{display:inline-flex;align-items:center;gap:.5rem}
 .wa svg{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+/* Sent confirmation */
+dialog>h2,dialog>.muted,dialog form{transition:opacity .25s,transform .25s}
+dialog.leaving>h2,dialog.leaving>.muted,dialog.leaving form{opacity:0;transform:translateY(-8px)}
+dialog.sent>h2,dialog.sent>.muted,dialog.sent form{display:none}
+.done{clear:both;text-align:center;padding:0;animation:rise .4s ease-out}
+.done[hidden]{display:none}
+.done svg{width:4.5rem;height:4.5rem;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.done path{stroke-dasharray:40;animation:tick .5s .25s ease-out both}
+.done h2{margin:1rem 0 .5rem;outline:none}
+.done p{color:var(--muted);margin:0 0 1.5rem}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@keyframes tick{from{stroke-dashoffset:40}}
+@media (prefers-reduced-motion:reduce){dialog>h2,dialog>.muted,dialog form{transition:none}.done,.done path{animation:none}}
 </style>
 </head>
 <body>
@@ -196,7 +209,7 @@ dialog form>.muted{margin-bottom:1rem}
 <li><span class="ico" aria-hidden="true">#</span><h3>Phones and tablets</h3><p>Set up new devices, learn the basics and get comfortable with everyday apps.</p></li>
 <li><span class="ico" aria-hidden="true">@</span><h3>Keeping in touch</h3><p>Get set up on WhatsApp, Facebook, email and video calls, and back up your photos.</p></li>
 <li><span class="ico" aria-hidden="true">~</span><h3>Wi-Fi, printers and TV</h3><p>Fix dead spots, connect devices and get everything working.</p></li>
-<li><span class="ico" aria-hidden="true">%</span><h3>Slow computers</h3><p>Clean up clutter, remove junk and get things running smoothly again.</p></li>
+<li><span class="ico" aria-hidden="true">%</span><h3>Slow computers and upgrades</h3><p>Speed up your machine, upgrade parts, or get help building a new PC. Parts cost extra.</p></li>
 <li><span class="ico" aria-hidden="true">&lt;/&gt;</span><h3>Simple websites</h3><p>A clean, modern site for your local business or hobby, with no tech headaches. Quoted separately.</p></li>
 <li><span class="ico" aria-hidden="true">*</span><h3>1-1 AI lessons</h3><p>Curious about AI? I’ll show you how it actually works and how it can save you time, at your own pace.</p></li>
 </ul>
@@ -241,13 +254,19 @@ dialog form>.muted{margin-bottom:1rem}
 <button class="send" id="send">Send</button>
 <p id="note" role="status"></p>
 </form>
+<div class="done" id="done" hidden>
+<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M20 33l8 8 17-18"/></svg>
+<h2 id="dt" tabindex="-1">Message sent</h2>
+<p>Thanks. I’ll reply within one working day.</p>
+<button type="button" class="send" onclick="this.closest('dialog').close()">Done</button>
+</div>
 </dialog>
 <script>
 (function(){
 var VIEW='https://docs.google.com/forms/d/e/1FAIpQLSeHdyBg-paDOIcFuAJotJqB7Bc_q2Bh3XGAdcC4pIkBqAMKpg/viewform';
 var IDS={name:'entry.870711935',how:'entry.612097993',issue:'entry.499715763'};
 var d=document.getElementById('modal'),f=document.getElementById('form'),n=document.getElementById('note');
-document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(x){x.preventDefault();n.textContent='';d.showModal()})});
+document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(x){x.preventDefault();n.textContent='';d.classList.remove('sent','leaving');document.getElementById('done').hidden=true;d.showModal()})});
 document.getElementById('close').addEventListener('click',function(){d.close()});
 function fallback(){n.innerHTML='This couldn’t send from here. <a href="'+VIEW+'" target="_blank" rel="noopener">Use the Google form instead</a>.'}
 f.addEventListener('submit',function(x){
@@ -258,7 +277,8 @@ btn.disabled=true;
 var body=new URLSearchParams();
 for(var k in IDS)body.append(IDS[k],document.getElementById(k).value.trim());
 n.textContent='Sending…';
-fetch(VIEW.replace('viewform','formResponse'),{method:'POST',mode:'no-cors',body:body}).then(function(){f.reset();n.textContent='Thanks, your message is on its way.'}).catch(fallback).finally(function(){btn.disabled=false});
+fetch(VIEW.replace('viewform','formResponse'),{method:'POST',mode:'no-cors',body:body}).then(function(){f.reset();f.reset();n.textContent='';d.classList.add('leaving');
+setTimeout(function(){d.classList.remove('leaving');d.classList.add('sent');document.getElementById('done').hidden=false;document.getElementById('dt').focus()},250)}).catch(fallback).finally(function(){btn.disabled=false});
 });
 })();
 </script>
